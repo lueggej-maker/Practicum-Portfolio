@@ -2737,6 +2737,27 @@ html{scroll-padding-top:76px}
       ctx.fillStyle=rgba(C.dark?C.bg:[255,255,255],.75*a); ctx.fillRect(right?lx-3:lx-tw-3,ly-8,tw+6,16);
       ctx.fillStyle=rgba(C.ink,a); ctx.textBaseline='middle'; ctx.textAlign=right?'left':'right'; ctx.fillText(tx,lx,ly);
     });
+
+    /* name tag: once the tower is built and glazed, a leader from the crown names it and stays while it turns */
+    var NA=seg(t,14.6,15.6);
+    if(NA>0){
+      var narrowN=w<600, cr=P([0,0,TOP],Z0);
+      var t1='SHANGHAI TOWER', t2='632 M  ·  SHANGHAI, CHINA';
+      var f1='700 '+(narrowN?13:17)+'px "Archivo","Arial Narrow",Arial,sans-serif', f2='500 '+(narrowN?9:10)+'px "IBM Plex Mono",ui-monospace,monospace';
+      ctx.font=f1; var w1=ctx.measureText(t1).width; ctx.font=f2; var w2=ctx.measureText(t2).width; var tw2=Math.max(w1,w2);
+      var offN=narrowN?22:44, rightN=cr[0]+offN+tw2+12<w-8;
+      var lx2=rightN?cr[0]+offN:cr[0]-offN, ly2=Math.max(28,cr[1]-(narrowN?8:14));
+      var grow2=easeOut(NA);
+      ctx.strokeStyle=rgba(C.ink,.85*NA); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(cr[0],cr[1]); var ex2=rightN?lx2-6:lx2+6, mx2=cr[0]+(ex2-cr[0])*.4;
+      ctx.lineTo(cr[0]+(mx2-cr[0])*grow2,cr[1]+(ly2-cr[1])*grow2); if(grow2>.99) ctx.lineTo(ex2,ly2); ctx.stroke();
+      ctx.fillStyle=rgba(C.hi,NA); ctx.beginPath(); ctx.arc(cr[0],cr[1],3,0,TAU); ctx.fill();
+      var bx=rightN?lx2-5:lx2-tw2-5, lh=narrowN?15:19;
+      ctx.fillStyle=rgba(C.dark?C.bg:[255,255,255],.8*NA); ctx.fillRect(bx,ly2-lh/2-3,tw2+10,lh+(narrowN?14:17)+4);
+      ctx.textAlign=rightN?'left':'right'; ctx.textBaseline='middle';
+      ctx.font=f1; ctx.fillStyle=rgba(C.ink,NA); ctx.fillText(t1,lx2,ly2);
+      ctx.font=f2; ctx.fillStyle=rgba(C.hi,NA); ctx.fillText(t2,lx2,ly2+(narrowN?13:16));
+    }
   }
 
   function poly(pts){ctx.beginPath();pts.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath()}
