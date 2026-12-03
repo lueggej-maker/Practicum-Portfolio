@@ -940,7 +940,7 @@ html{scroll-padding-top:76px}
   <div class="wrap">
     <div class="sec-head"><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h2>Practicum Documents</h2></div>
     <div class="links">
-      <a class="doclink feat" href="docs/Jager_Luegge_Practicum_Presentation.pdf" data-unit="slides" target="_blank" rel="noopener"><span class="cover"><img src="docs/presentation-cover.jpg" alt="Title slide of the practicum presentation" width="1280" height="720" loading="lazy" decoding="async"></span><span class="txt"><span class="label">Presentation · 14 slides</span><h3>Final presentation</h3><span class="sub">Five years, four companies, and the lessons I'm taking with me</span><span class="go">View slides ↗</span></span></a>
+      <a class="doclink feat" href="docs/Jager_Luegge_Practicum_Presentation.pdf?v=152" data-unit="slides" target="_blank" rel="noopener"><span class="cover"><img src="docs/presentation-cover.jpg?v=152" alt="Title slide of the practicum presentation" width="1280" height="720" loading="lazy" decoding="async"></span><span class="txt"><span class="label">Presentation · 14 slides</span><h3>Final presentation</h3><span class="sub">Five years, four companies, and the lessons I'm taking with me</span><span class="go">View slides ↗</span></span></a>
       <a class="doclink" href="employer-letter.pdf" target="_blank" rel="noopener"><span class="label">PDF · Signed</span><h3>Employer letter</h3><span class="sub">Barton Malow · October 5, 2026</span><span class="go">Open ↗</span></a>
       <a class="doclink" href="practicum-essay.pdf" target="_blank" rel="noopener"><span class="label">PDF · 3 pages</span><h3>Practicum essay</h3><span class="sub">Experience, lessons learned and career impact</span><span class="go">Open ↗</span></a>
       <a class="doclink" href="resume.pdf" target="_blank" rel="noopener"><span class="label">PDF</span><h3>Resume</h3><span class="sub">Updated October 6, 2026</span><span class="go">Open ↗</span></a>
@@ -980,10 +980,10 @@ html{scroll-padding-top:76px}
   function msg(t){ body.innerHTML=''; var p=document.createElement('p'); p.className='pdfv-msg'; p.textContent=t; body.appendChild(p); }
   function close(){ v.hidden=true; token++; body.innerHTML=''; document.documentElement.style.overflow=''; cur=null; dl.hidden=true; if(opener) opener.focus(); }
   /* the three required documents are embedded; the presentation is a file published next to the page, fetched on open */
-  function getBytes(href){ var u=bytes(href.split('/').pop()); if(u) return Promise.resolve(u);
+  function getBytes(href){ var u=bytes(href.split('?')[0].split('/').pop()); if(u) return Promise.resolve(u);
     return fetch(href).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); }); }
   function open(a){
-    opener=a; var my=++token, href=a.getAttribute('href'), name=href.split('/').pop(), unit=a.getAttribute('data-unit');
+    opener=a; var my=++token, href=a.getAttribute('href'), name=href.split('?')[0].split('/').pop(), unit=a.getAttribute('data-unit');
     tt.textContent=(a.querySelector('h3')||a).textContent; nn.textContent='';
     msg('Loading…'); v.hidden=false; document.documentElement.style.overflow='hidden'; x.focus();
     cur={name:name,u:null}; dl.hidden=!DL;
@@ -1000,7 +1000,7 @@ html{scroll-padding-top:76px}
       });
     }).catch(function(){ if(my===token) msg('This document could not be displayed here.'); });
   }
-  [].forEach.call(document.querySelectorAll('a.doclink[href$=".pdf"]'),function(a){
+  [].forEach.call(document.querySelectorAll('a.doclink[href$=".pdf"],a.doclink[href*=".pdf?"]'),function(a){
     a.removeAttribute('target');
     a.addEventListener('click',function(e){ if(e.button) return; e.preventDefault(); open(a); });
   });
