@@ -269,6 +269,17 @@ html{scroll-padding-top:76px}
 .prow figure img{position:static;display:block;width:100%;height:auto;aspect-ratio:var(--r)}
 .pgroup-label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:14px}
 .pgroup-label:first-child{margin-top:0}
+/* sub-tabs inside a project's photos */
+.ptabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.ptabs [role="tab"]{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:9px 14px;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:color .2s,border-color .2s}
+.ptabs [role="tab"]:hover{color:var(--ink)}
+.ptabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--hi)}
+.ptabs [role="tab"] span{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--muted);margin-left:7px}
+.ptab-panel[hidden]{display:none!important}
+@media (max-width:600px){
+  .ptabs{flex:0 0 100%;margin-bottom:6px}
+  .ptab-panel{display:contents}
+}
 @media (max-width:600px){
   .photos.rows{display:flex;flex-direction:row}
   .photos.rows::after{display:block}
@@ -656,6 +667,8 @@ html{scroll-padding-top:76px}
       <div class="proj-right"><span class="brand" role="img" aria-label="Miller Davis" style="--logo:url(logos/miller-davis.png);--la:6.047;--lh:30px"></span><div class="price">$30M<small>Project value</small></div></div>
     </div>
     <div class="photos rows">
+      <div class="ptabs" role="tablist" aria-label="Comstock photo sets"><button type="button" role="tab" aria-selected="true" data-tab="project">Project photos<span>13</span></button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="shoot">Photo shoot<span>17</span></button></div>
+      <div class="ptab-panel" role="tabpanel" data-tab="project" data-label="Project photos">
       <div class="pgroup-label">During construction</div>
       <div class="prow">
         <figure style="--r:1.5"><img src="comstock/md-49.jpg" alt="Masonry walls going up with mast-climbing work platforms" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
@@ -680,6 +693,36 @@ html{scroll-padding-top:76px}
       <div class="prow">
         <figure style="--r:1.5"><img src="comstock/md-55.jpg" alt="Cafeteria with round tables, overhead glass door and storefront windows" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
         <figure style="--r:1.5"><img src="comstock/md-52.jpg" alt="Gymnasium with maple court and the school logo at center court" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+      </div>
+      </div>
+      <div class="ptab-panel" role="tabpanel" data-tab="shoot" data-label="Photo shoot" hidden>
+      <div class="prow">
+        <figure style="--r:0.6667"><img src="comstock/shoot-01.jpg" alt="Jager and a Miller-Davis teammate reviewing the site, pointing across the graded pad" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-02.jpg" alt="Jager and a teammate reviewing plans on a tablet on site" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-03.jpg" alt="Jager and a teammate looking over the tablet together" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6411"><img src="comstock/shoot-04.jpg" alt="Jager walking the site with a teammate, tablet in hand" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+      </div>
+      <div class="prow">
+        <figure style="--r:0.6667"><img src="comstock/shoot-08.jpg" alt="Portrait of Jager in a Miller-Davis hard hat" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6344"><img src="comstock/shoot-09.jpg" alt="Portrait of Jager smiling on site" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-10.jpg" alt="Portrait of Jager with the crane behind" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:1.0423"><img src="comstock/shoot-17.jpg" alt="Jager and a teammate reviewing the tablet on the graded site" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+      </div>
+      <div class="prow">
+        <figure style="--r:1.5625"><img src="comstock/shoot-06.jpg" alt="Jager checking the slab edge along the foundation wall" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:1.5"><img src="comstock/shoot-07.jpg" alt="Jager walking the foundation wall" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+      </div>
+      <div class="prow">
+        <figure style="--r:1.5"><img src="comstock/shoot-11.jpg" alt="Jager photographing a door frame with a tablet" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-12.jpg" alt="Jager checking a storefront frame against the block wall" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-13.jpg" alt="Close-up of Jager recording a field observation on the tablet" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+      </div>
+      <div class="prow">
+        <figure style="--r:0.6667"><img src="comstock/shoot-14.jpg" alt="Jager on site with a tablet in front of the block walls" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-15.jpg" alt="Jager smiling with a tablet in front of the school" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.6667"><img src="comstock/shoot-16.jpg" alt="Jager reviewing the tablet in a carbon-fiber hard hat" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+        <figure style="--r:0.8211"><img src="comstock/shoot-05.jpg" alt="Jager documenting progress on a tablet beside the masonry" loading="lazy"><figcaption>© Miller-Davis Co.</figcaption></figure>
+      </div>
       </div>
     </div>
   </div>
@@ -1024,8 +1067,18 @@ html{scroll-padding-top:76px}
   var SETS={};
   [].slice.call(document.querySelectorAll('.photoset')).forEach(function(sec){
     var figs=[].slice.call(sec.querySelectorAll('.photos figure:not(.vid)'));
-    SETS[sec.id]={title:sec.dataset.title,company:sec.dataset.company,price:sec.dataset.price,
-      photos:figs.map(function(f){var im=f.querySelector('img'),fc=f.querySelector('figcaption');return {src:im.getAttribute('src'),alt:im.getAttribute('alt'),cap:fc?fc.textContent:im.getAttribute('alt')}})};
+    function mkSet(fs,sub){ return {title:sec.dataset.title+(sub?' · '+sub:''),company:sec.dataset.company,price:sec.dataset.price,
+      photos:fs.map(function(f){var im=f.querySelector('img'),fc=f.querySelector('figcaption');return {src:im.getAttribute('src'),alt:im.getAttribute('alt'),cap:fc?fc.textContent:im.getAttribute('alt')}})}; }
+    /* sub-tabs: each .ptab-panel is its own gallery; the section key opens the first tab (used by the project card) */
+    var panels=[].slice.call(sec.querySelectorAll('.ptab-panel'));
+    function panelFigs(p){ return [].slice.call(p.querySelectorAll('figure:not(.vid)')); }
+    SETS[sec.id]=panels.length?mkSet(panelFigs(panels[0])):mkSet(figs);
+    panels.forEach(function(p,k){ if(k) SETS[sec.id+'/'+p.dataset.tab]=mkSet(panelFigs(p),p.dataset.label); });
+    var tabs=[].slice.call(sec.querySelectorAll('.ptabs [role="tab"]'));
+    function showTab(btn){ tabs.forEach(function(b){ var on=b===btn; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; });
+      panels.forEach(function(p){ p.hidden=p.dataset.tab!==btn.dataset.tab; }); }
+    tabs.forEach(function(b,k){ b.addEventListener('click',function(e){ e.stopPropagation(); showTab(b); });
+      b.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return; e.preventDefault(); var n=tabs[(k+d+tabs.length)%tabs.length]; showTab(n); n.focus(); }); });
     /* collapse: wrap the photos, add a toggle bar under the header */
     var ph=sec.querySelector('.photos'), head=sec.querySelector('.proj-head');
     if(ph&&head){
@@ -1046,10 +1099,12 @@ html{scroll-padding-top:76px}
       tg.addEventListener('click',function(){setOpen(!sec.classList.contains('open'))});
       head.addEventListener('click',function(){setOpen(!sec.classList.contains('open'))});
     }
-    figs.forEach(function(f,i){
-      f.tabIndex=0; f.setAttribute('role','button'); f.setAttribute('aria-label','Open photo '+(i+1)+' of '+figs.length+' in gallery');
-      f.addEventListener('click',function(){openGallery(sec.id,i)});
-      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGallery(sec.id,i)}});
+    figs.forEach(function(f){
+      var p=f.closest('.ptab-panel'), k=panels.indexOf(p), key=(p&&k>0)?sec.id+'/'+p.dataset.tab:sec.id,
+          list=p?panelFigs(p):figs, i=list.indexOf(f);
+      f.tabIndex=0; f.setAttribute('role','button'); f.setAttribute('aria-label','Open photo '+(i+1)+' of '+list.length+' in gallery');
+      f.addEventListener('click',function(){openGallery(key,i)});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGallery(key,i)}});
     });
   });
   function gvLoad(key){
